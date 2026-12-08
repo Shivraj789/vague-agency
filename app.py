@@ -20,15 +20,15 @@ SITE_URL = os.environ.get("SITE_URL", "https://vague.online").rstrip("/")
 
 # Agency configuration — apni details yahan update karo
 AGENCY_CONFIG = {
-    "name": "Vague",
-    "wordmark": "VAGUE",
+    "name": "Vaeg",
+    "wordmark": "Vaeg",
     "tagline": "Social Media & Business Growth Studio",
     "whatsapp_number": "918852097568",  # Country code ke saath, + ke bina
     "whatsapp_display": "+91 88520 97568",
     "whatsapp_prefill": "Hi Vague, I want to grow my business on social media.",
     "instagram_handle": "@yourhandle",
     "instagram_url": "https://instagram.com/yourhandle",
-    "email": "hello@vague.online",
+    "email": "vaegsma@gmail.com",
     "location": "Remote · Partnering with Growth-Focused Businesses",
 }
 
