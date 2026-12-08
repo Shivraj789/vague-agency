@@ -467,15 +467,16 @@
   // Choose Plan -> Prefill Contact Form & WhatsApp Link
   const waDirectBtn = document.getElementById("whatsappDirectBtn");
   const goalInput = document.getElementById("leadGoal");
+  const waNumber = window.VAEG_WA_NUMBER || window.VAGUE_WA_NUMBER;
   document.querySelectorAll(".choose-plan-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const planName = btn.dataset.plan || "Growth Plan";
       if (goalInput) {
         goalInput.value = `Interested in ${planName}`;
       }
-      if (waDirectBtn && window.VAGUE_WA_NUMBER) {
-        const text = `Hi Vague! I'm interested in the ${planName} plan for my business.`;
-        waDirectBtn.href = `https://wa.me/${window.VAGUE_WA_NUMBER}?text=${encodeURIComponent(text)}`;
+      if (waDirectBtn && waNumber) {
+        const text = `Hi Vaeg! I'm interested in the ${planName} plan for my business.`;
+        waDirectBtn.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
       }
     });
   });
@@ -521,9 +522,9 @@
           return;
         }
         statusEl.textContent = data.message;
-        if (waDirectBtn && window.VAGUE_WA_NUMBER) {
-          const text = `Hi Vague! I'm ${payload.name}${payload.brand ? ` (${payload.brand})` : ""}. Project: ${payload.goal || "Social Media Growth"}. Contact: ${payload.contact}`;
-          waDirectBtn.href = `https://wa.me/${window.VAGUE_WA_NUMBER}?text=${encodeURIComponent(text)}`;
+        if (waDirectBtn && waNumber) {
+          const text = `Hi Vaeg! I'm ${payload.name}${payload.brand ? ` (${payload.brand})` : ""}. Project: ${payload.goal || "Digital Growth"}. Contact: ${payload.contact}`;
+          waDirectBtn.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
         }
         form.reset();
       } catch {

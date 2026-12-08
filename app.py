@@ -22,10 +22,10 @@ SITE_URL = os.environ.get("SITE_URL", "https://vague.online").rstrip("/")
 AGENCY_CONFIG = {
     "name": "Vaeg",
     "wordmark": "Vaeg",
-    "tagline": "Social Media & Business Growth Studio",
+    "tagline": "Digital Growth Agency",
     "whatsapp_number": "918852097568",  # Country code ke saath, + ke bina
     "whatsapp_display": "+91 88520 97568",
-    "whatsapp_prefill": "Hi Vague, I want to grow my business on social media.",
+    "whatsapp_prefill": "Hi Vaeg, I want to grow my business on social media.",
     "instagram_handle": "@yourhandle",
     "instagram_url": "https://instagram.com/yourhandle",
     "email": "vaegsma@gmail.com",
@@ -290,7 +290,7 @@ SUCCESS_STORIES = [
         "metric_label": "Profile-to-store visits",
         "secondary": "+61%",
         "secondary_label": "WhatsApp conversion",
-        "quote": "Add a real client review here — how Vague turned our Instagram into our most reliable inbound customer channel.",
+        "quote": "Add a real client review here — how Vaeg turned our Instagram into our most reliable inbound customer channel.",
     },
     {
         "name": "Founder Name 2",
@@ -314,7 +314,7 @@ SUCCESS_STORIES = [
 
 FAQS = [
     {
-        "q": "How does Vague connect social media to real business revenue?",
+        "q": "How does Vaeg connect social media to real business revenue?",
         "a": "We don't optimize for empty views. Every content pillar, reel hook, bio link, and DM call-to-action is designed to move prospects toward a WhatsApp inquiry, booking, or checkout.",
     },
     {
