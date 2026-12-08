@@ -75,29 +75,29 @@
 
         const sphereGeo = new THREE.SphereGeometry(2.65, 64, 64);
         const sphereMat = new THREE.MeshStandardMaterial({
-          color: 0x09090b,
+          color: 0x0b0814,
           roughness: 0.55,
           metalness: 0.35,
         });
         const planet = new THREE.Mesh(sphereGeo, sphereMat);
         planetGroup.add(planet);
 
-        // Warm golden-amber + red-orange rim lights
-        const rimGold = new THREE.PointLight(0xffcb8b, 16, 20);
-        rimGold.position.set(-1.6, 2.2, 2.6);
-        planetGroup.add(rimGold);
+        // Luminous lavender + electric violet rim lights
+        const rimLavender = new THREE.PointLight(0xd8b4fe, 16, 20);
+        rimLavender.position.set(-1.6, 2.2, 2.6);
+        planetGroup.add(rimLavender);
 
-        const rimRed = new THREE.PointLight(0xf9452d, 10, 18);
-        rimRed.position.set(1.8, -2.1, 2.2);
-        planetGroup.add(rimRed);
+        const rimPurple = new THREE.PointLight(0x8b5cf6, 12, 18);
+        rimPurple.position.set(1.8, -2.1, 2.2);
+        planetGroup.add(rimPurple);
 
-        const ambient = new THREE.AmbientLight(0x222026, 0.8);
+        const ambient = new THREE.AmbientLight(0x221a36, 0.85);
         scene.add(ambient);
 
         // Tilted Glowing Orbital Arcs
         const arc1Geo = new THREE.TorusGeometry(3.45, 0.016, 16, 160);
         const arc1Mat = new THREE.MeshBasicMaterial({
-          color: 0xffd5a5,
+          color: 0xc4b5fd,
           transparent: true,
           opacity: 0.72,
         });
@@ -107,9 +107,9 @@
 
         const arc2Geo = new THREE.TorusGeometry(4.15, 0.01, 12, 160);
         const arc2Mat = new THREE.MeshBasicMaterial({
-          color: 0xf9452d,
+          color: 0x8b5cf6,
           transparent: true,
-          opacity: 0.42,
+          opacity: 0.48,
         });
         const arc2 = new THREE.Mesh(arc2Geo, arc2Mat);
         arc2.rotation.set(1.42, -0.35, 0.45);
@@ -191,18 +191,18 @@
       const radius = Math.min(w, h) * 0.48;
 
       const glow = ctx.createRadialGradient(cx - radius * 0.65, cy - radius * 0.35, 10, cx, cy, radius * 1.45);
-      glow.addColorStop(0, "rgba(255, 212, 160, 0.52)");
-      glow.addColorStop(0.35, "rgba(249, 69, 45, 0.22)");
-      glow.addColorStop(1, "rgba(12, 12, 12, 0)");
+      glow.addColorStop(0, "rgba(196, 181, 253, 0.52)");
+      glow.addColorStop(0.35, "rgba(139, 92, 246, 0.28)");
+      glow.addColorStop(1, "rgba(11, 8, 18, 0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
 
       ctx.beginPath();
       ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.fillStyle = "#08080a";
+      ctx.fillStyle = "#080610";
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = "rgba(255, 212, 160, 0.72)";
+      ctx.strokeStyle = "rgba(196, 181, 253, 0.72)";
       ctx.stroke();
 
       // Diagonal orbital ring
@@ -211,7 +211,7 @@
       ctx.rotate(-0.35 + Math.sin(tick) * 0.03);
       ctx.beginPath();
       ctx.ellipse(0, 0, radius * 1.42, radius * 0.34, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(255, 224, 184, 0.38)";
+      ctx.strokeStyle = "rgba(167, 139, 250, 0.42)";
       ctx.lineWidth = 1.4;
       ctx.stroke();
       ctx.restore();
@@ -264,7 +264,7 @@
 
         const knotGeo = new THREE.TorusKnotGeometry(1.05, 0.32, 128, 24);
         const knotMat = new THREE.MeshStandardMaterial({
-          color: 0x161618,
+          color: 0x161124,
           roughness: 0.22,
           metalness: 0.85,
         });
@@ -273,10 +273,10 @@
 
         const wireGeo = new THREE.IcosahedronGeometry(1.92, 1);
         const wireMat = new THREE.MeshBasicMaterial({
-          color: 0xf9452d,
+          color: 0x8b5cf6,
           wireframe: true,
           transparent: true,
-          opacity: 0.28,
+          opacity: 0.32,
         });
         const cage = new THREE.Mesh(wireGeo, wireMat);
         group.add(cage);
@@ -285,7 +285,7 @@
         key.position.set(3, 3, 4);
         scene.add(key);
 
-        const accentLight = new THREE.PointLight(0xf9452d, 10, 15);
+        const accentLight = new THREE.PointLight(0x8b5cf6, 12, 15);
         accentLight.position.set(-3, -2, 3);
         scene.add(accentLight);
 
@@ -346,7 +346,7 @@
         ctx.rotate(dragRotY * 0.5 + (i * Math.PI) / 4);
         ctx.beginPath();
         ctx.ellipse(0, 0, 110, 48, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = i % 2 === 0 ? "rgba(249, 69, 45, 0.55)" : "rgba(255, 255, 255, 0.28)";
+        ctx.strokeStyle = i % 2 === 0 ? "rgba(139, 92, 246, 0.62)" : "rgba(255, 255, 255, 0.28)";
         ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.restore();

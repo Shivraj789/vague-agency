@@ -1,16 +1,18 @@
-/* Vague — 100% Orbaical-inspired Editorial Dark/Light Theme + 3D Elements */
+/* Vague — Editorial Purple Dark/Light Theme + 3D Elements */
 :root {
   --white: #ffffff;
-  --offwhite: #f5f5f5;
-  --black: #0c0c0c;
-  --deep: #050505;
-  --accent: #f9452d;
-  --accent-soft: rgba(249, 69, 45, 0.12);
+  --offwhite: #f6f4fc;
+  --black: #0b0812;
+  --deep: #06040b;
+  --accent: #8b5cf6;
+  --accent-deep: #7c3aed;
+  --accent-soft: rgba(139, 92, 246, 0.14);
+  --lavender: #c4b5fd;
   --lime: #c7ff97;
-  --muted-dark: rgba(12, 12, 12, 0.6);
-  --muted-light: rgba(255, 255, 255, 0.64);
-  --line-light: #e5e5e5;
-  --line-dark: rgba(255, 255, 255, 0.14);
+  --muted-dark: rgba(17, 12, 28, 0.62);
+  --muted-light: rgba(244, 240, 255, 0.68);
+  --line-light: #e7e2f4;
+  --line-dark: rgba(196, 181, 253, 0.16);
   --font-display: "Bebas Neue", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "Fragment Mono", ui-monospace, monospace;
@@ -177,7 +179,7 @@ button {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(circle at 72% 45%, transparent 18%, rgba(12, 12, 12, 0.42) 68%, rgba(12, 12, 12, 0.85) 100%);
+  background: radial-gradient(circle at 72% 45%, rgba(139, 92, 246, 0.08) 12%, rgba(11, 8, 18, 0.45) 68%, rgba(11, 8, 18, 0.9) 100%);
 }
 
 /* Non-sticky topbar matching Orbaical */
@@ -265,7 +267,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: 90;
-  background: rgba(8, 8, 8, 0.97);
+  background: rgba(9, 6, 16, 0.97);
   backdrop-filter: blur(18px);
   color: var(--white);
   padding: 2rem;
@@ -421,9 +423,9 @@ button {
   font-size: 0.68rem;
   padding: 0.18rem 0.55rem;
   border-radius: 999px;
-  background: rgba(249, 69, 45, 0.14);
-  border: 1px solid rgba(249, 69, 45, 0.35);
-  color: #ff7a68;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  color: var(--lavender);
 }
 
 .hero-sub {
@@ -548,9 +550,9 @@ button {
   width: min(100%, 600px);
   height: 360px;
   border-radius: 22px;
-  background: radial-gradient(circle at 50% 42%, #1d1d1d, #050505 72%);
+  background: radial-gradient(circle at 50% 42%, #241840, #06040b 72%);
   overflow: hidden;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 30px 70px rgba(76, 29, 149, 0.28);
   cursor: grab;
   transform-style: preserve-3d;
 }
@@ -667,7 +669,7 @@ button {
 /* Card 1: White Dot Grid */
 .bento-white-grid {
   background-color: var(--white);
-  background-image: radial-gradient(rgba(12, 12, 12, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(124, 58, 237, 0.16) 1px, transparent 1px);
   background-size: 18px 18px;
   border: 1px solid var(--line-light);
 }
@@ -687,7 +689,7 @@ button {
   width: 150px;
   height: 150px;
   border-radius: 50%;
-  border: 1px dashed rgba(249, 69, 45, 0.45);
+  border: 1px dashed rgba(139, 92, 246, 0.5);
   animation: spinSlow 24s linear infinite;
 }
 
@@ -702,7 +704,7 @@ button {
   place-items: center;
   font-family: var(--font-display);
   font-size: 1.6rem;
-  box-shadow: 0 18px 40px rgba(249, 69, 45, 0.24);
+  box-shadow: 0 18px 40px rgba(139, 92, 246, 0.34);
 }
 
 @keyframes spinSlow {
@@ -755,8 +757,8 @@ button {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: rgba(249, 69, 45, 0.14);
-  color: var(--accent);
+  background: rgba(139, 92, 246, 0.16);
+  color: var(--accent-deep);
   display: grid;
   place-items: center;
   font-size: 0.7rem;
@@ -784,8 +786,8 @@ button {
   background: var(--black);
   color: var(--white);
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(167, 139, 250, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -806,13 +808,13 @@ button {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
   color: var(--white);
   display: grid;
   place-items: center;
   font-family: var(--font-display);
   font-size: 2rem;
-  box-shadow: 0 0 42px rgba(249, 69, 45, 0.55);
+  box-shadow: 0 0 42px rgba(139, 92, 246, 0.6);
 }
 
 .kit-icons {
@@ -827,13 +829,13 @@ button {
   padding: 0.35rem 0.7rem;
   border-radius: 8px;
   border: 1px solid var(--line-dark);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.8);
+  background: rgba(139, 92, 246, 0.08);
+  color: rgba(244, 240, 255, 0.85);
 }
 
 /* Card 4: Real-Time Support Lockscreen */
 .bento-phone {
-  background: linear-gradient(155deg, #27211d, #0e0e10 75%);
+  background: linear-gradient(155deg, #2b1a4d, #0b0812 75%);
   color: var(--white);
 }
 
@@ -1043,7 +1045,7 @@ button {
 }
 
 .pill-dark-btn:hover {
-  background: var(--accent);
+  background: var(--accent-deep);
   transform: translateY(-2px);
 }
 
@@ -1198,7 +1200,7 @@ button {
 .portrait-monochrome {
   border-radius: 22px;
   min-height: 460px;
-  background: linear-gradient(160deg, #1b1b1b, #070707);
+  background: linear-gradient(160deg, #201438, #07050c);
   color: var(--white);
   padding: 1.8rem;
   display: flex;
@@ -1217,7 +1219,7 @@ button {
   position: absolute;
   inset: 20% -20%;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  border-bottom: 1px solid rgba(249, 69, 45, 0.4);
+  border-bottom: 1px solid rgba(139, 92, 246, 0.45);
   transform: rotate(-18deg);
 }
 
@@ -1479,8 +1481,9 @@ button {
 }
 
 .price-cta-red {
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
   color: var(--white);
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.25);
 }
 
 .price-includes {
@@ -1790,10 +1793,11 @@ button {
   gap: 0.55rem;
   padding: 0.85rem 1.7rem;
   border-radius: 999px;
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
   color: var(--white);
   font-weight: 600;
   font-size: 0.94rem;
+  box-shadow: 0 10px 28px rgba(139, 92, 246, 0.3);
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
@@ -1858,7 +1862,7 @@ button {
 }
 
 .form-status.error {
-  color: #ff7a68;
+  color: #f472b6;
 }
 
 /* =========================================================
