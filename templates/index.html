@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- SEO: title aur description mein apni niche aur city likho -->
+  <title>{{ agency.name }} | Social Media &amp; Business Growth Studio</title>
+  <meta name="description" content="We build social systems that help brands grow faster and convert better. Your business deserves more than likes. It needs customers.">
+  <meta property="og:title" content="{{ agency.name }} | {{ agency.tagline }}">
+  <meta property="og:description" content="We build social systems that help brands grow faster and convert better. Message us on WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ site_url }}/">
+  <link rel="canonical" href="{{ site_url }}/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fragment+Mono:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- 1. HERO SECTION (Dark #0c0c0c + Non-Sticky Topbar + Interactive 3D Cosmic Horizon) -->
+  <section class="hero-section" id="top">
+    <!-- Interactive 3D Cosmic Planetary Horizon Canvas -->
+    <canvas id="hero3dCanvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <!-- Non-Sticky Editorial Navbar -->
+    <header class="site-nav">
+      <div class="nav-wrap">
+        <a href="#top" class="wordmark" aria-label="{{ agency.name }} Home">
+          {{ agency.wordmark }} <sup>®</sup>
+        </a>
+
+        <nav class="nav-center" aria-label="Primary Navigation">
+          <a href="#numbers">ABOUT</a>
+          <a href="#work">PROJECTS</a>
+          <a href="#contact">CONTACT</a>
+        </nav>
+
+        <button class="menu-btn" id="menuToggle" aria-label="Open Menu" aria-expanded="false">
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+          <span class="menu-label">MENU</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Fullscreen / Slide Menu Overlay -->
+    <div class="menu-drawer" id="menuDrawer" hidden>
+      <div class="menu-drawer-inner">
+        <div class="menu-drawer-top">
+          <span class="wordmark">{{ agency.wordmark }} <sup>®</sup></span>
+          <button class="menu-close" id="menuClose" aria-label="Close Menu">CLOSE ×</button>
+        </div>
+        <div class="menu-drawer-links">
+          <a href="#numbers" class="drawer-link"><span>01</span> About</a>
+          <a href="#work" class="drawer-link"><span>02</span> Selected Work</a>
+          <a href="#services" class="drawer-link"><span>03</span> Services</a>
+          <a href="#pricing" class="drawer-link"><span>04</span> Pricing</a>
+          <a href="#process" class="drawer-link"><span>05</span> Process</a>
+          <a href="#contact" class="drawer-link"><span>06</span> Contact</a>
+        </div>
+        <div class="menu-drawer-foot">
+          <a class="elbow-link elbow-light"
+             href="https://wa.me/{{ agency.whatsapp_number }}?text={{ agency.whatsapp_prefill | urlencode }}"
+             target="_blank" rel="noopener">
+            <span class="elbow">↳</span> WhatsApp {{ agency.whatsapp_display }}
+          </a>
+          <span>{{ agency.email }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Foreground Composition -->
+    <div class="hero-inner">
+      <div class="hero-left">
+        <span class="hero-eyebrow">THE</span>
+        <h1 class="hero-title">
+          <span>Social</span>
+          <span>Media Studio</span>
+        </h1>
+      </div>
+
+      <div class="hero-right">
+        <ul class="hero-cap-list" aria-label="Studio Capabilities">
+          {% for cap in hero_capabilities %}
+          <li>
+            <span class="cap-num">{{ cap.num }}</span>
+            <span class="cap-name">{{ cap.label }}</span>
+            {% if cap.badge %}
+            <span class="coming-pill">{{ cap.badge }}</span>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <p class="hero-sub">
+        We create social systems that help brands move faster and convert better. Your business deserves more than likes. It needs customers.
+      </p>
+    </div>
+  </section>
+
+  <main>
+    <!-- 2. NUMBERS / STATS (Light #ffffff) -->
+    <section class="section-light numbers-section" id="numbers">
+      <div class="container">
+        <div class="numbers-grid">
+          <div class="numbers-side reveal">
+            <a class="elbow-link" href="#contact">
+              <span class="elbow">↳</span> Let’s talk
+            </a>
+          </div>
+
+          <div class="numbers-main">
+            <h2 class="editorial-h2 reveal">
+              Our work speaks through numbers. Here’s what we’ve achieved for businesses so far.
+            </h2>
+
+            <div class="stats-2x2">
+              {% for item in numbers %}
+              <div class="stat-cell reveal">
+                <div class="stat-figure"
+                     data-target="{{ item.target }}"
+                     data-suffix="{{ item.suffix }}">{{ item.value }}</div>
+                <h3 class="stat-heading">{{ item.title }}</h3>
+                <p class="stat-copy">{{ item.desc }}</p>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DESCRIPTION / EDITORIAL STATEMENT + 3D CENTERPIECE (Light #ffffff) -->
+    <section class="section-light statement-section" id="about">
+      <div class="statement-guides" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="container statement-wrap">
+        <div class="statement-visual-stack reveal">
+          <h2 class="statement-big">From ordinary to<br>extraordinary</h2>
+          <div class="statement-3d-frame tilt-3d">
+            <canvas id="mid3dCanvas" aria-label="Interactive 3D brand monolith"></canvas>
+            <span class="frame-corner">┐</span>
+            <div class="frame-caption">
+              <span class="mono-tag">VAGUE ® BRAND ENGINE</span>
+              <small>Drag or hover to rotate 3D core</small>
+            </div>
+          </div>
+        </div>
+
+        <p class="statement-sub reveal">
+          Content that’s built to last and grow with your business.
+        </p>
+        <div class="statement-mark reveal">{{ agency.wordmark }} <sup>®</sup></div>
+        <a href="#benefits" class="scroll-circle-btn" aria-label="Scroll to benefits">↓</a>
+      </div>
+    </section>
+
+    <!-- 4. BENEFITS 2x2 BENTO GRID (Light #ffffff) -->
+    <section class="section-light benefits-section" id="benefits">
+      <div class="container">
+        <div class="center-head reveal">
+          <h2 class="section-h2-lg">Your goals, our priority.</h2>
+          <p class="section-sub-muted">Built for founders who want sharp creative execution without managing freelancers.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: 24/7 Priority Care (White bordered dot-grid card) -->
+          <article class="bento-card bento-white-grid tilt-3d reveal">
+            <div class="bento-art-hands" aria-hidden="true">
+              <div class="orbit-pulse-ring"></div>
+              <div class="orbit-pulse-core">24/7</div>
+            </div>
+            <div class="bento-text">
+              <h3>24/7 priority care</h3>
+              <p>Direct WhatsApp access to your creative team for urgent product drops, launches, and campaign pivots.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Tailored Tweaks (#f5f5f5 card with corner bracket + checklist UI) -->
+          <article class="bento-card bento-gray tilt-3d reveal">
+            <span class="corner-mark">┐</span>
+            <div class="bento-text-top">
+              <h3>Tailored edits for perfection</h3>
+              <p>Request hook, pacing, or copy revisions anytime so every reel and offer converts cleanly.</p>
+            </div>
+            <div class="mockup-checklist">
+              <div class="mockup-title">Sprint Revisions</div>
+              <ul>
+                <li class="done"><span class="chk">✓</span> Tighten first 2-sec hook</li>
+                <li class="done"><span class="chk">✓</span> Sharpen WhatsApp CTA overlay</li>
+                <li class="done"><span class="chk">✓</span> Brand accent: #F9452D</li>
+                <li><span class="chk-empty"></span> Finalize ad variant export</li>
+              </ul>
+              <div class="mockup-foot">Included in every monthly sprint</div>
+            </div>
+          </article>
+
+          <!-- Card 3: Brand Kit (#0c0c0c dark card with #f9452d badge) -->
+          <article class="bento-card bento-dark tilt-3d reveal">
+            <div class="kit-visual">
+              <div class="kit-badge-circle">6+</div>
+              <div class="kit-icons">
+                <span>REELS</span>
+                <span>FIGMA</span>
+                <span>GRID</span>
+                <span>ADS</span>
+              </div>
+            </div>
+            <div class="bento-text">
+              <h3>Brand kit at your fingertips</h3>
+              <p>Every reel template, cover font, color token, and raw campaign asset organized in one shared library.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Real-Time Support (Phone lockscreen mockup) -->
+          <article class="bento-card bento-phone tilt-3d reveal">
+            <div class="phone-lockscreen">
+              <div class="phone-time">10:45</div>
+              <div class="phone-notif">
+                <div class="notif-head">
+                  <span class="notif-dot"></span>
+                  <strong>Creative Lead</strong>
+                  <span>Today 09:17</span>
+                </div>
+                <p>Week 4 reel batch &amp; story funnel approved — scheduled for peak reach.</p>
+              </div>
+            </div>
+            <div class="phone-overlay-brand">
+              <span>{{ agency.wordmark }} <sup>®</sup></span>
+              <small>Real-Time Support</small>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SELECTED WORK (Light #ffffff, giant stacked header + 2K26 + staggered 2-col grid) -->
+    <section class="section-light work-section" id="work">
+      <div class="container">
+        <div class="work-hero-head reveal">
+          <span class="eyebrow-corner"><span class="red">┐</span> SELECTED WORK</span>
+          <h2 class="work-display">Proven results,<br>stunning feeds</h2>
+          <div class="work-year" aria-hidden="true">2K26</div>
+        </div>
+
+        <div class="work-stagger-grid">
+          {% for item in case_studies %}
+          <article class="case-card tilt-3d reveal {% if loop.index is even %}case-offset{% endif %}">
+            <div class="case-visual" style="--case-bg: {{ item.accent }};">
+              <span class="corner-mark">┐</span>
+              <div class="case-device-frame">
+                <div class="case-device-top">
+                  <span>{{ item.category }}</span>
+                  <strong>{{ item.metric }}</strong>
+                </div>
+                <div class="case-device-mid">
+                  <p class="case-preview-title">{{ item.preview_title }}</p>
+                  <span class="case-preview-sub">{{ item.preview_sub }}</span>
+                </div>
+                <div class="case-device-bar">
+                  <span>{{ item.metric_label }}</span>
+                  <span>VAGUE ®</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="case-meta">
+              <h3>{{ item.client }}</h3>
+              <p>{{ item.summary }}</p>
+              <div class="case-pills">
+                {% for tag in item.tags %}
+                <span>{{ tag }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+
+        <div class="work-bottom-cta reveal">
+          <a href="https://wa.me/{{ agency.whatsapp_number }}?text={{ 'Hi Vague, please share full client case studies.' | urlencode }}"
+             target="_blank" rel="noopener"
+             class="pill-dark-btn">
+            Request Full Deck on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SERVICES INTERACTIVE DARK SHOWCASE (Dark #0c0c0c) -->
+    <section class="section-dark services-section" id="services">
+      <div class="container">
+        <div class="services-split">
+          <div class="services-sidebar reveal">
+            <div class="services-brand-tag">{{ agency.wordmark }} <sup>®</sup> Services</div>
+
+            <div class="service-preview-box tilt-3d" id="servicePreviewBox">
+              <div class="preview-chrome">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="preview-body">
+                <span class="mono-num red" id="svcPreviewNum">{ 01 }</span>
+                <h4 id="svcPreviewTitle">{{ services[0].title }}</h4>
+                <ul id="svcPreviewList">
+                  {% for h in services[0].highlights %}
+                  <li>{{ h }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+
+            <p class="service-active-desc" id="svcActiveDesc">{{ services[0].desc }}</p>
+            <a href="#pricing" class="elbow-link elbow-light">
+              <span class="elbow">↳</span> See pricing
+            </a>
+          </div>
+
+          <div class="services-tabs" role="tablist" aria-label="Services">
+            {% for svc in services %}
+            <button type="button"
+                    class="service-tab-row {% if loop.first %}active{% endif %}"
+                    role="tab"
+                    aria-selected="{{ 'true' if loop.first else 'false' }}"
+                    data-index="{{ loop.index0 }}"
+                    data-num="{ {{ svc.num }} }"
+                    data-title="{{ svc.title }}"
+                    data-desc="{{ svc.desc }}"
+                    data-highlights="{{ svc.highlights | join('||') }}">
+              <span class="tab-title">{{ svc.title }}</span>
+              <span class="tab-index">{ {{ svc.num }} }</span>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FOUNDER QUOTE (Light #ffffff) -->
+    <section class="section-light quote-section">
+      <div class="container">
+        <div class="quote-grid">
+          <div class="quote-portrait tilt-3d reveal">
+            <div class="portrait-monochrome">
+              <span class="portrait-badge">{{ agency.wordmark }} ®</span>
+              <div class="portrait-lines" aria-hidden="true"></div>
+              <div class="portrait-caption">
+                <strong>Business-First Creative Studio</strong>
+                <span>Strategy · Production · Conversion</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="quote-content reveal">
+            <blockquote>
+              “A business shouldn’t post just to stay visible. Every reel, grid layout, and story funnel we ship is built to earn trust and bring in real paying customers.”
+            </blockquote>
+            <p class="quote-secondary">
+              We partner closely with founders and marketing teams to replace guesswork with a repeatable content engine — combining studio aesthetics with clear commercial metrics.
+            </p>
+            <div class="quote-author">
+              <strong>{{ agency.name }} Strategy Team</strong>
+              <span>Social Media &amp; Growth Studio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CLIENT / SECTOR MARQUEE (Light #ffffff, 1px bordered cells) -->
+    <section class="section-light marquee-section" aria-label="Brands and Sectors">
+      <div class="cell-marquee">
+        <div class="cell-marquee-track">
+          <div class="marquee-cell">D2C SKINCARE</div>
+          <div class="marquee-cell">HOSPITALITY</div>
+          <div class="marquee-cell">RETAIL APPAREL</div>
+          <div class="marquee-cell">FITNESS CLUBS</div>
+          <div class="marquee-cell">B2B STUDIOS</div>
+          <div class="marquee-cell">HEALTHCARE</div>
+          <div class="marquee-cell">D2C SKINCARE</div>
+          <div class="marquee-cell">HOSPITALITY</div>
+          <div class="marquee-cell">RETAIL APPAREL</div>
+          <div class="marquee-cell">FITNESS CLUBS</div>
+          <div class="marquee-cell">B2B STUDIOS</div>
+          <div class="marquee-cell">HEALTHCARE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FLEXIBLE PRICING (Light #ffffff outer + #f5f5f5 rounded container) -->
+    <section class="section-light pricing-section" id="pricing">
+      <div class="container">
+        <div class="center-head reveal">
+          <h2 class="section-h2-lg">Flexible pricing</h2>
+          <p class="section-sub-muted">Choose the plan that best fits your business stage. From a solid organic foundation to a full-funnel growth engine.</p>
+
+          <div class="pricing-switch-wrap">
+            <span class="switch-label active" id="labelOrganic">Organic Growth</span>
+            <button type="button" class="pricing-toggle" id="pricingToggle" aria-pressed="false" aria-label="Toggle between Organic Growth and Full-Funnel Ads pricing">
+              <span class="toggle-thumb"></span>
+            </button>
+            <span class="switch-label" id="labelFull">Full-Funnel + Ads</span>
+            <span class="save-badge">Save 20%</span>
+          </div>
+        </div>
+
+        <div class="pricing-shell reveal">
+          {% for mode_key, mode_data in pricing_modes.items() %}
+          <div class="pricing-grid {% if mode_key != 'organic' %}is-hidden{% endif %}" data-pricing-mode="{{ mode_key }}">
+            {% for plan in mode_data.plans %}
+            <article class="price-card {% if plan.featured %}price-featured{% endif %}">
+              {% if plan.featured %}<span class="corner-mark">┐</span>{% endif %}
+
+              <div>
+                <div class="price-head">
+                  <h3>{{ plan.name }}</h3>
+                  {% if plan.badge == 'Most popular' %}
+                  <span class="pop-pill">{{ plan.badge }}</span>
+                  {% elif plan.badge == 'Premium' %}
+                  <span class="prem-pill">♦ {{ plan.badge }}</span>
+                  {% endif %}
+                </div>
+
+                <div class="price-amount-block">
+                  {% if plan.strike %}
+                  <span class="price-strike">{{ plan.strike }}</span>
+                  {% endif %}
+                  <div class="price-row">
+                    <strong class="price-val">{{ plan.price }}</strong>
+                    <span class="price-unit">{{ plan.unit }}</span>
+                  </div>
+                </div>
+
+                <p class="price-desc">{{ plan.desc }}</p>
+
+                <a href="#contact"
+                   class="price-cta {% if plan.featured %}price-cta-red{% else %}price-cta-white{% endif %} choose-plan-btn"
+                   data-plan="{{ plan.name }} ({{ mode_data.label }})">
+                  <span class="elbow">↳</span> {{ plan.cta }}
+                </a>
+              </div>
+
+              <div class="price-includes">
+                <span class="includes-label">What’s Included:</span>
+                <ul>
+                  {% for feat in plan.features %}
+                  <li><span class="corner-bullet">┐</span> {{ feat }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. OUR PROCESS (Light #ffffff, 2-col split with 4 stacked rows) -->
+    <section class="section-light process-section" id="process">
+      <div class="container">
+        <div class="process-split">
+          <div class="process-left reveal">
+            <h2 class="section-h2-lg">Our process</h2>
+            <p class="section-sub-muted">A structured 4-phase workflow designed to take your brand from audit to compounding inbound leads.</p>
+            <a class="elbow-link"
+               href="https://wa.me/{{ agency.whatsapp_number }}?text={{ 'Hi Vague, I want to schedule a free consultation for my business.' | urlencode }}"
+               target="_blank" rel="noopener">
+              <span class="elbow">↳</span> Schedule a consultation
+            </a>
+          </div>
+
+          <div class="process-rows">
+            {% for p in process_steps %}
+            <div class="process-row reveal">
+              <span class="corner-mark">┐</span>
+              <span class="step-circle">{{ p.step }}</span>
+              <div class="process-row-body">
+                <h3>{{ p.title }}</h3>
+                <p>{{ p.desc }}</p>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. TESTIMONIALS / SUCCESS STORIES (Light #ffffff horizontal card row) -->
+    <section class="section-light stories-section" id="reviews">
+      <div class="container">
+        <div class="stories-row">
+          <div class="story-intro-card reveal">
+            <div class="story-intro-top">
+              <span>{{ agency.wordmark }} <sup>®</sup></span>
+              <span class="red">┐</span>
+            </div>
+            <div>
+              <h2>Success<br>stories</h2>
+              <p>Real business outcomes from founders who swapped random posting for a structured system.</p>
+            </div>
+          </div>
+
+          {% for s in success_stories %}
+          <article class="story-card tilt-3d reveal">
+            <div class="story-metrics">
+              <div class="story-metric-block">
+                <strong>{{ s.metric }}</strong>
+                <span>{{ s.metric_label }}</span>
+              </div>
+              <div class="story-metric-block">
+                <strong>{{ s.secondary }}</strong>
+                <span>{{ s.secondary_label }}</span>
+              </div>
+            </div>
+            <blockquote class="story-quote">“{{ s.quote }}”</blockquote>
+            <div class="story-author">
+              <strong>{{ s.name }}</strong>
+              <span>{{ s.role }}</span>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. FAQ (Light #ffffff, 2-col split with #f9452d + icons) -->
+    <section class="section-light faq-section" id="faq">
+      <div class="container">
+        <div class="faq-split">
+          <div class="faq-left reveal">
+            <h2 class="section-h2-lg">FAQ</h2>
+            <p class="section-sub-muted">Clear answers on pricing, content production, timelines, and business ROI.</p>
+            <a class="elbow-link"
+               href="https://wa.me/{{ agency.whatsapp_number }}?text={{ 'Hi Vague, I have a question about growing my business page.' | urlencode }}"
+               target="_blank" rel="noopener">
+              <span class="elbow">↳</span> Ask a question
+            </a>
+          </div>
+
+          <div class="faq-list reveal">
+            {% for item in faqs %}
+            <div class="faq-row">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>{{ item.q }}</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" hidden>
+                <p>{{ item.a }}</p>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. CONTACT SECTION (Dark #0c0c0c + Underline-Only Form) -->
+    <section class="section-dark contact-section" id="contact">
+      <div class="container">
+        <div class="contact-top-bar reveal">
+          <span class="eyebrow-corner light"><span class="red">┐</span> CONTACT US</span>
+        </div>
+
+        <h2 class="contact-headline reveal">Tell us what you’re<br>building.</h2>
+
+        <div class="contact-split">
+          <div class="contact-left reveal">
+            <p class="contact-copy">
+              Share your brand handle and growth targets, or message us directly on WhatsApp for a fast 3-point audit of your page.
+            </p>
+
+            <div class="contact-founder">
+              <div class="founder-avatar">{{ agency.wordmark[:1] }}</div>
+              <div>
+                <strong>{{ agency.name }} Strategy Desk</strong>
+                <span>WhatsApp: {{ agency.whatsapp_display }}</span>
+              </div>
+            </div>
+
+            <div class="contact-wa-wrap">
+              <a class="pill-red-btn"
+                 id="whatsappDirectBtn"
+                 href="https://wa.me/{{ agency.whatsapp_number }}?text={{ agency.whatsapp_prefill | urlencode }}"
+                 target="_blank" rel="noopener">
+                <span class="elbow-white">↳</span> Message on WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <form class="underline-form reveal" id="briefForm" novalidate>
+            <div class="u-field">
+              <label for="leadName">Name *</label>
+              <input id="leadName" name="name" type="text" placeholder="Your full name" required>
+            </div>
+            <div class="u-field">
+              <label for="leadBrand">Brand / Instagram Handle</label>
+              <input id="leadBrand" name="brand" type="text" placeholder="@yourbrand">
+            </div>
+            <div class="u-field">
+              <label for="leadContact">WhatsApp or E-mail *</label>
+              <input id="leadContact" name="contact" type="text" placeholder="+91 98XXX XXXXX or name@company.com" required>
+            </div>
+            <div class="u-field">
+              <label for="leadGoal">Message (Tell us about your project)</label>
+              <input id="leadGoal" name="goal" type="text" placeholder="e.g. Growth Engine retainer, more inbound leads...">
+            </div>
+
+            <button type="submit" class="elbow-submit">
+              <span class="elbow">↳</span> Get in touch
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 14. FOOTER (#f5f5f5 inset card on #ffffff outer margin) -->
+  <footer class="footer-outer">
+    <div class="footer-card">
+      <div class="footer-top-grid">
+        <div class="footer-logo-col">
+          <div class="footer-wordmark">{{ agency.wordmark }} <sup>®</sup></div>
+        </div>
+
+        <div class="footer-news-col">
+          <h3>Stay<br>connected</h3>
+          <p>Drop your email to receive our latest social growth playbooks and case breakdowns.</p>
+          <form class="news-form" id="newsletterForm" novalidate>
+            <input type="email" id="newsEmail" placeholder="E-mail" required aria-label="Email address">
+            <button type="submit" class="news-submit" aria-label="Subscribe">→</button>
+          </form>
+          <p class="news-status" id="newsStatus" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="footer-links-col">
+          <a href="#numbers">About</a>
+          <a href="#work">Projects</a>
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#process">Process</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="footer-social-col">
+          <a href="https://wa.me/{{ agency.whatsapp_number }}?text={{ agency.whatsapp_prefill | urlencode }}" target="_blank" rel="noopener">Whatsapp</a>
+          <a href="{{ agency.instagram_url }}" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div class="footer-contact-info">
+          <a href="https://wa.me/{{ agency.whatsapp_number }}" target="_blank" rel="noopener" class="footer-phone">{{ agency.whatsapp_display }}</a>
+          <a href="mailto:{{ agency.email }}" class="footer-email">{{ agency.email }}</a>
+        </div>
+        <p class="footer-positioning">
+          With {{ agency.name }}, your business gets more than likes. We design social systems that resonate with your customers and drive meaningful revenue.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.VAGUE_WA_NUMBER = "{{ agency.whatsapp_number }}";
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>
