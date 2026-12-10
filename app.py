@@ -13,7 +13,12 @@ import os
 from datetime import datetime, timezone
 from flask import Flask, Response, jsonify, render_template, request
 
-app = Flask(__name__)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, "templates"),
+    static_folder=os.path.join(BASE_DIR, "static"),
+)
 
 # Apna domain yahan likho (sitemap aur OpenGraph ke liye)
 SITE_URL = os.environ.get("SITE_URL", "https://vague.online").rstrip("/")
@@ -26,8 +31,8 @@ AGENCY_CONFIG = {
     "whatsapp_number": "918852097568",  # Country code ke saath, + ke bina
     "whatsapp_display": "+91 88520 97568",
     "whatsapp_prefill": "Hi Vaeg, I want to grow my business on social media.",
-    "instagram_handle": "@yourhandle",
-    "instagram_url": "https://instagram.com/yourhandle",
+    "instagram_handle": "@vaeg.official",
+    "instagram_url": "https://www.instagram.com/vaeg.official?bqrl=MXVhMWx3aGdia2l5MQ%3D%3D",
     "email": "vaegsma@gmail.com",
     "location": "Remote · Partnering with Growth-Focused Businesses",
 }
